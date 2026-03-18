@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Training Tracker</title>
+</head>
+<body>
+<h1>My Training Log</h1>
+    <a href="{% url 'add_workout' %}">+ Add New Workout</a>
+    <hr>
+    <ul>
+        {% for workout in workouts %}
+            <li>
+                <strong>{{ workout.date }}</strong>:
+                {{ workout.get_workout_type_display }} -
+                {{ workout.distance }} miles
+                <em>({{ workout.duration }})</em>
+            </li>
+        {% empty %}
+            <li>No workouts logged yet. Go to the Admin panel to add some!</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
